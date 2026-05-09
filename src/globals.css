@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── BASE ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-family: 'DM Sans', sans-serif; }
+
+body {
+  background-color: #F7F2EA;
+  color: #2C2C2A;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html.dark body {
+  background-color: #0E0E0E;
+  color: #FFFFFF;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); }
+
+/* ── GLASS CARD — TEMA CLARO ── */
+.glass-card-light {
+  background: #FFFFFF;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ── GLASS CARD — TEMA OSCURO ── */
+.glass-card-dark {
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── CARD UNIVERSAL (cambia según tema) ── */
+.card {
+  background: #FFFFFF;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+html.dark .card {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.08);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar-bg {
+  background: #EDE8DF;
+  border-right: 0.5px solid rgba(0,0,0,0.08);
+}
+html.dark .sidebar-bg {
+  background: #141414;
+  border-right-color: rgba(255,255,255,0.06);
+}
+
+/* ── NAV ITEM ACTIVO ── */
+.nav-active {
+  background: #2C2C2A;
+  color: #F7F2EA;
+}
+html.dark .nav-active {
+  background: rgba(255,255,255,0.12);
+  color: #F4C775;
+  border: 0.5px solid rgba(255,255,255,0.15);
+}
+
+/* ── INPUTS ── */
+.input-base {
+  background: rgba(0,0,0,0.03);
+  border: 0.5px solid rgba(0,0,0,0.15);
+  border-radius: 8px;
+  color: #2C2C2A;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-base:focus {
+  outline: none;
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.12);
+}
+html.dark .input-base {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+}
+html.dark .input-base:focus {
+  border-color: #F4C775;
+  box-shadow: 0 0 0 3px rgba(244,199,117,0.12);
+}
+.input-base::placeholder { color: rgba(0,0,0,0.3); }
+html.dark .input-base::placeholder { color: rgba(255,255,255,0.3); }
+
+/* ── STOCK BADGE ANIMATION ── */
+@keyframes stockPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+.stock-critical { animation: stockPulse 2s ease-in-out infinite; }
+
+/* ── BENTO GRID ── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  padding: 24px;
+}
+.bento-cell { border-radius: 24px; overflow: hidden; }
+
+/* ── TEXTO ── */
+.text-primary  { color: #2C2C2A; }
+.text-muted    { color: #888780; }
+html.dark .text-primary { color: #FFFFFF; }
+html.dark .text-muted   { color: rgba(255,255,255,0.4); }
+
+/* ── BOTÓN PRIMARIO ── */
+.btn-primary {
+  background: #2C2C2A;
+  color: #F7F2EA;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.btn-primary:hover  { opacity: 0.85; }
+html.dark .btn-primary {
+  background: #F4C775;
+  color: #0E0E0E;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 0.5px;
+  background: rgba(0,0,0,0.08);
+}
+html.dark .divider { background: rgba(255,255,255,0.08); }
